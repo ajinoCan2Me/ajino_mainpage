@@ -2,90 +2,135 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <!-- 共通CSS -->
-  <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/layout.css">
-  <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="../assets/css/utilities.css">
-  
-  <!-- ページ専用CSS -->
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apex募集ジェネレーター v1.0</title>
-  
+    <title>Apex募集ジェネレーター v1.0</title>
+
+    <!-- 共通CSS -->
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/utilities.css">
+
+    <!-- ページ専用CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<h2>Apex募集ジェネレーター　v1.0</h2>
+<main class="recruiting-container">
 
-<button type="button" id="templateButton">👑†れんれん用†👑</button>
+    <h2>Apex募集ジェネレーター v1.0</h2>
 
-<div class="field">
-<label>背景画像：</label><input type="file" id="bgImageInput" accept="image/*"></div>
+    <div class="form-container">
 
-<div class="field">
-<label>開始時間：</label>
-<select id="startTime"></select>
-</div>
+        <!-- テンプレート -->
+        <div class="form-actions">
+            <button type="button" id="templateButton">
+                👑†れんれん用†👑
+            </button>
+        </div>
 
-<div class="field">
-<label>終了時間：</label>
-<select id="endTime"></select>
-</div>
+        <!-- 背景画像 -->
+        <div class="form-group">
+            <label for="bgImageInput">背景画像</label>
+            <input
+                type="file"
+                id="bgImageInput"
+                accept="image/*"
+            >
+        </div>
 
-<div class="field">
-<label>1行目：</label>
-<input type="text" id="text1" placeholder="1行目">
-</div>
+        <!-- 開始時間 -->
+        <div class="form-group">
+            <label for="startTime">開始時間</label>
+            <select id="startTime"></select>
+        </div>
 
-<div class="field">
-<label>2行目：</label>
-<input type="text" id="text2" placeholder="2行目">
-</div>
+        <!-- 終了時間 -->
+        <div class="form-group">
+            <label for="endTime">終了時間</label>
+            <select id="endTime"></select>
+        </div>
 
-<div class="field">
-<label>3行目：</label>
-<input type="text" id="text3" placeholder="3行目">
-</div>
+        <!-- 募集文 -->
+        <div class="form-group">
+            <label for="text1">1行目</label>
+            <input type="text" id="text1" placeholder="1行目">
+        </div>
 
-<div class="field">
-<label>4行目：</label>
-<input type="text" id="text4" placeholder="4行目">
-</div>
+        <div class="form-group">
+            <label for="text2">2行目</label>
+            <input type="text" id="text2" placeholder="2行目">
+        </div>
 
-<div class="field">
-<label>自由記入：</label>
-<input type="text" id="comment" placeholder="自由記入（任意）">
-</div>
+        <div class="form-group">
+            <label for="text3">3行目</label>
+            <input type="text" id="text3" placeholder="3行目">
+        </div>
 
-<div class="button-row">
-<button type="button" id="generate">画像を作成</button>
-<button type="button" id="downloadImage" disabled>画像を保存</button>
-</div>
+        <div class="form-group">
+            <label for="text4">4行目</label>
+            <input type="text" id="text4" placeholder="4行目">
+        </div>
 
-<div class="button-row">
-<button type="button" id="postImageToX" disabled>
-🖼️ 画像だけで投稿
-</button>
+        <!-- 自由記入 -->
+        <div class="form-group">
+            <label for="comment">自由記入</label>
+            <input
+                type="text"
+                id="comment"
+                placeholder="自由記入（任意）"
+            >
+        </div>
 
-<button type="button" id="postTextToX">
-📝 テキストで投稿
-</button>
-</div>
+        <!-- 画像操作 -->
+        <div class="form-actions">
+            <button type="button" id="generate">
+                画像を作成
+            </button>
 
-<img id="outputImage" alt="募集画像">
-<canvas id="canvas" width="1200" height="650" hidden></canvas>
+            <button type="button" id="downloadImage" disabled>
+                画像を保存
+            </button>
+        </div>
 
-<p class="note">
-画像だけで投稿する場合は、PNG保存後にXで画像を添付してください。
-テキストで投稿する場合は、募集文を入力した状態でXを開きます。
-最後の投稿操作はX上で行ってください。
-</p>
+        <!-- X投稿 -->
+        <div class="form-actions">
+            <button type="button" id="postImageToX" disabled>
+                🖼️ 画像だけで投稿
+            </button>
+
+            <button type="button" id="postTextToX">
+                📝 テキストで投稿
+            </button>
+        </div>
+
+    </div>
+
+    <!-- 画像プレビュー -->
+    <div class="preview-container">
+        <img id="outputImage" alt="募集画像">
+
+        <canvas id="canvas" width="1200" height="650" hidden></canvas>
+    </div>
+
+    <p class="note">
+        画像だけで投稿する場合は、PNG保存後にXで画像を添付してください。
+        テキストで投稿する場合は、募集文を入力した状態でXを開きます。
+        最後の投稿操作はX上で行ってください。
+    </p>
+
+</main>
+
 
 <script>
+
+/* ==================================================
+   Variables
+================================================== */
+
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
@@ -98,14 +143,20 @@ const textInputs = [
 
 const startTime = document.getElementById("startTime");
 const endTime = document.getElementById("endTime");
+
 const comment = document.getElementById("comment");
 const outputImage = document.getElementById("outputImage");
 
 let backgroundImage = null;
 let generatedBlob = null;
 
-// テンプレート入力ボタン
+
+/* ==================================================
+   Template Button
+================================================== */
+
 document.getElementById("templateButton").addEventListener("click", function() {
+
     const template = [
         "えぺぽ@2",
         "なんでも🙆‍♀️",
@@ -116,69 +167,116 @@ document.getElementById("templateButton").addEventListener("click", function() {
     textInputs.forEach((input, index) => {
         input.value = template[index];
     });
+
 });
 
-// 時間選択肢
+
+/* ==================================================
+   Time Options
+================================================== */
+
 function generateTimeOptions(select, placeholder) {
+
     const first = document.createElement("option");
+
     first.value = "";
     first.textContent = placeholder;
+
     select.appendChild(first);
 
     for (let h = 0; h < 24; h++) {
+
         for (let m = 0; m < 60; m += 30) {
+
             const time =
                 String(h).padStart(2, "0") + ":" +
                 String(m).padStart(2, "0");
 
             const option = document.createElement("option");
+
             option.value = time;
             option.textContent = time;
+
             select.appendChild(option);
+
         }
+
     }
+
 }
 
 generateTimeOptions(startTime, "指定なし");
 generateTimeOptions(endTime, "指定なし");
 
-// 時間表示用テキスト
+
+/* ==================================================
+   Time Text
+================================================== */
+
 function getTimeText() {
+
     const s = startTime.value;
     const e = endTime.value;
 
     if (s && e) return `${s} ～ ${e}`;
     if (s) return `${s} ～`;
     if (e) return `～ ${e}`;
+
     return "";
+
 }
 
-// 背景画像読み込み
+
+/* ==================================================
+   Background Image
+================================================== */
+
 document.getElementById("bgImageInput").addEventListener("change", function(e) {
+
     const file = e.target.files[0];
+
     if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("画像ファイルを選択してください");
+        return;
+    }
 
     const reader = new FileReader();
 
     reader.onload = function(event) {
+
         const img = new Image();
 
         img.onload = function() {
+
             backgroundImage = img;
-            drawImage();
+
+        };
+
+        img.onerror = function() {
+            alert("画像の読み込みに失敗しました");
         };
 
         img.src = event.target.result;
+
     };
 
     reader.readAsDataURL(file);
+
 });
 
-// 画像作成
+
+/* ==================================================
+   Draw Image
+================================================== */
+
 function drawImage() {
 
     // 背景
+
     if (backgroundImage) {
+
         const scale = Math.max(
             canvas.width / backgroundImage.width,
             canvas.height / backgroundImage.height
@@ -199,17 +297,23 @@ function drawImage() {
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     } else {
+
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
+
     }
+
 
     const left = 32;
     const timeText = getTimeText();
 
-    // 時間があれば一番上に大きく表示
     let firstY = 95;
 
+
+    // 時間
+
     if (timeText) {
+
         ctx.fillStyle = "#1473c9";
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
@@ -222,17 +326,22 @@ function drawImage() {
             ctx.measureText(timeText).width > canvas.width - left * 2 &&
             size > 48
         ) {
+
             size -= 2;
+
             ctx.font = `bold ${size}px "Noto Sans JP", sans-serif`;
+
         }
 
         ctx.fillText(timeText, left, 75);
 
-        // 時間の下から募集文を開始
         firstY = 205;
+
     }
 
-    // 募集文4行
+
+    // 募集文
+
     ctx.fillStyle = "#17191c";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
@@ -240,62 +349,101 @@ function drawImage() {
     const lineGap = timeText ? 95 : 125;
 
     textInputs.forEach((input, index) => {
+
         const text = input.value.trim();
+
         if (!text) return;
 
         let size = 66;
+
         ctx.font = `${size}px "Noto Sans JP", sans-serif`;
 
         while (
             ctx.measureText(text).width > canvas.width - left * 2 &&
             size > 28
         ) {
+
             size -= 2;
+
             ctx.font = `${size}px "Noto Sans JP", sans-serif`;
+
         }
 
         ctx.fillText(text, left, firstY + index * lineGap);
+
     });
 
+
     // 自由記入
+
     if (comment.value.trim()) {
+
+        ctx.fillStyle = "#17191c";
         ctx.font = '34px "Noto Sans JP", sans-serif';
+
         ctx.fillText(comment.value.trim(), left, 615);
+
     }
+
+
+    // プレビュー
 
     outputImage.src = canvas.toDataURL("image/png");
     outputImage.style.display = "block";
 
+
+    // PNG生成
+
     canvas.toBlob(function(blob) {
+
         generatedBlob = blob;
 
         document.getElementById("downloadImage").disabled = !blob;
         document.getElementById("postImageToX").disabled = !blob;
+
     }, "image/png");
+
 }
 
-// 画像作成ボタン
+
+/* ==================================================
+   Generate Button
+================================================== */
+
 document.getElementById("generate").addEventListener("click", drawImage);
 
-// 画像保存
+
+/* ==================================================
+   Download Image
+================================================== */
+
 document.getElementById("downloadImage").addEventListener("click", function() {
+
     if (!generatedBlob) return;
 
     const url = URL.createObjectURL(generatedBlob);
+
     const link = document.createElement("a");
 
     link.href = url;
     link.download = "apex募集画像.png";
 
     document.body.appendChild(link);
+
     link.click();
     link.remove();
 
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+
 });
 
-// 画像だけで投稿
+
+/* ==================================================
+   Post Image to X
+================================================== */
+
 document.getElementById("postImageToX").addEventListener("click", function() {
+
     if (!generatedBlob) return;
 
     window.open(
@@ -303,32 +451,42 @@ document.getElementById("postImageToX").addEventListener("click", function() {
         "_blank",
         "noopener,noreferrer"
     );
+
 });
 
-// テキストで投稿
+
+/* ==================================================
+   Post Text to X
+================================================== */
+
 document.getElementById("postTextToX").addEventListener("click", function() {
 
     const lines = [];
 
-    // 時間
     const timeText = getTimeText();
-    if (timeText) lines.push(timeText);
 
-    // 募集文
+    if (timeText) {
+        lines.push(timeText);
+    }
+
     textInputs.forEach(input => {
+
         if (input.value.trim()) {
             lines.push(input.value.trim());
         }
+
     });
 
-    // 自由記入
     if (comment.value.trim()) {
         lines.push(comment.value.trim());
     }
 
     if (lines.length === 0) {
+
         alert("投稿する文章を入力してください。");
+
         return;
+
     }
 
     const tweetText = lines.join("\n");
@@ -338,10 +496,10 @@ document.getElementById("postTextToX").addEventListener("click", function() {
         encodeURIComponent(tweetText);
 
     window.open(url, "_blank", "noopener,noreferrer");
+
 });
 
-document.getElementById("generate").addEventListener("click", drawImage);
-
 </script>
+
 </body>
 </html>
