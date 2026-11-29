@@ -1,0 +1,40 @@
+body {
+    font-family: Arial, "Noto Sans JP", sans-serif;
+    max-width: 720px;
+    margin: 24px auto;
+    padding: 0 16px;
+    color: #222;
+}
+input, select, button {
+    font: inherit;
+    margin: 5px 0;
+    padding: 9px;
+}
+button {
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:disabled { opacity: .5; }
+#templateButton { background: #e7efff; color: #174ea6; }
+#generate { background: #2563eb; color: white; }
+#downloadImage { background: #16834a; color: white; }
+#postImageToX { background: #111; color: white; }
+#postTextToX { background: #1d9bf0; color: white; }
+.field { margin: 8px 0; }
+.field label { display: inline-block; min-width: 90px; }
+#outputImage {
+    display: none;
+    border: 1px solid #ccc;
+    max-width: 100%;
+    height: auto;
+    margin-top: 12px;
+}
+.note { color: #555; font-size: .9rem; line-height: 1.6; }
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
