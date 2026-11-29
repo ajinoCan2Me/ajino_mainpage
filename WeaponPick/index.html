@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>レジェンドランダム抽出</title>
+
+    <!-- 共通CSS -->
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/utilities.css">
+
+    <!-- ページ専用CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="legend-container">
+
+        <h1>レジェンド<br>ランダム抽出</h1>
+
+        <p>カンマ区切りで候補を入力してください</p>
+
+        <!-- 定型文ボタン -->
+        <div class="preset-buttons">
+            <button onclick="insertText('')">
+                クリア
+            </button>
+
+        </div>
+
+        <textarea id="input" placeholder="ろーば,まぎー,じぶ,おくたん,etc..."></textarea>
+
+        <div class="count-area">
+            <label for="count">出力する数：</label>
+
+            <select id="count">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+            </select>
+        </div>
+
+        <button onclick="randomPick()">
+            ランダム抽出
+        </button>
+
+        <div id="results"></div>
+
+    </main>
+
+    <script>
+        function insertText(text) {
+            const box = document.getElementById("input");
+            box.value = text;
+        }
+
+        function randomPick() {
+
+            const input = document.getElementById("input").value;
+            const count = Number(document.getElementById("count").value);
+            const results = document.getElementById("results");
+
+            const words = input
+                .split(",")
+                .map(word => word.trim())
+                .filter(word => word !== "");
+
+            if (words.length === 0) {
+                results.innerHTML =
+                    '<div class="result">候補を入力してください</div>';
+                return;
+            }
+
+            if (words.length < count) {
+                results.innerHTML =
+                    `<div class="result">候補が${count}個以上必要です</div>`;
+                return;
+            }
+
+            const shuffled = [...words];
+
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [shuffled[i], shuffled[j]] =
+                    [shuffled[j], shuffled[i]];
+            }
+
+            results.innerHTML = "";
+
+            for (let i = 0; i < count; i++) {
+                const div = document.createElement("div");
+
+                div.className = "result";
+                div.textContent = shuffled[i];
+
+                results.appendChild(div);
+            }
+        }
+    </script>
+
+</body>
+</html>
