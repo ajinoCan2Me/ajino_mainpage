@@ -1,58 +1,73 @@
 
+/* ==================================================
+   ページ専用 CSS
 
-body {
-    background: #222;
-    color: white;
-    font-family: sans-serif;
-    padding: 20px;
-}
+   【共通CSSの参照先】
+   assets/css/base.css
+   assets/css/layout.css
+   assets/css/components.css
+   assets/css/utilities.css
 
-.input-area {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    width: 250px;
-}
+   【共通設定】
+   ・背景色       : base.css
+   ・文字色       : base.css
+   ・フォント     : base.css
+   ・基本レイアウト : layout.css
+   ・ボタン       : components.css
+   ・入力欄       : components.css
+   ・補助クラス   : utilities.css
 
-.input-group {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
+   【このファイルの役割】
+   このページ固有のデザイン・配置のみを定義する。
 
-select, input {
-    padding: 8px;
-    font-size: 16px;
-    border-radius: 5px;
-    border: none;
-}
+   共通CSSで定義済みのスタイルは原則再定義しない。
+================================================== */
 
-button {
-    margin-top: 15px;
-    padding: 12px;
-    background: #e84141;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 15px;
-}
 
-button:hover {
-    background: #ff5555;
-}
+/* ==================================================
+   1. Page Layout
+   ページ全体の配置・構成
+================================================== */
 
-.download-btn {
-    background: #3988ff;
-}
 
-.download-btn:hover {
-    background: #5599ff;
-}
+/* ==================================================
+   2. Header
+   ページ専用ヘッダー
+================================================== */
 
-canvas {
-    display: block;
-    margin-top: 25px;
-    max-width: 100%;
-    height: auto;
-}
+
+/* ==================================================
+   3. Main Content
+   メインコンテンツ
+================================================== */
+
+
+/* ==================================================
+   4. Section
+   各セクションのデザイン
+================================================== */
+
+
+/* ==================================================
+   5. Page Components
+   このページ固有のパーツ
+================================================== */
+
+
+/* ==================================================
+   6. Page Specific Elements
+   固有のボタン・表示要素など
+   ※共通components.cssとの差別化が必要な場合のみ
+================================================== */
+
+
+/* ==================================================
+   7. Responsive
+   スマートフォン・タブレット対応
+================================================== */
+
+
+/* ==================================================
+   8. Other
+   その他のページ固有設定
+================================================== */
