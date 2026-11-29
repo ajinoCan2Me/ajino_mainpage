@@ -1,73 +1,138 @@
 
 /* ==================================================
-   ページ専用 CSS
+   Apex Stats CSS
 
-   【共通CSSの参照先】
-   assets/css/base.css
-   assets/css/layout.css
-   assets/css/components.css
-   assets/css/utilities.css
+   【共通CSS】
+   base.css       : 背景・文字・カラー
+   layout.css     : 共通レイアウト
+   components.css : ボタン・フォーム・配置
+   utilities.css  : 補助クラス
 
-   【共通設定】
-   ・背景色       : base.css
-   ・文字色       : base.css
-   ・フォント     : base.css
-   ・基本レイアウト : layout.css
-   ・ボタン       : components.css
-   ・入力欄       : components.css
-   ・補助クラス   : utilities.css
-
-   【このファイルの役割】
-   このページ固有のデザイン・配置のみを定義する。
-
-   共通CSSで定義済みのスタイルは原則再定義しない。
+   【このファイル】
+   Apex Stats専用レイアウト
 ================================================== */
 
 
-/* ==================================================
-   1. Page Layout
-   ページ全体の配置・構成
-================================================== */
+/* =========================
+   Main Container
+========================= */
+
+.stats-container {
+    width: 100%;
+    max-width: 600px;
+
+    margin: 0 auto;
+    padding: 30px 20px;
+
+    text-align: center;
+}
 
 
-/* ==================================================
-   2. Header
-   ページ専用ヘッダー
-================================================== */
+/* =========================
+   Title
+========================= */
+
+.stats-container h2 {
+    margin-bottom: 25px;
+    font-size: 28px;
+}
 
 
-/* ==================================================
-   3. Main Content
-   メインコンテンツ
-================================================== */
+/* =========================
+   Form Container
+========================= */
+
+.stats-container .form-container {
+    width: 100%;
+    max-width: 500px;
+
+    margin: 0 auto;
+}
 
 
-/* ==================================================
-   4. Section
-   各セクションのデザイン
-================================================== */
+/* =========================
+   Form Group
+========================= */
+
+.stats-container .form-group {
+    text-align: left;
+}
 
 
-/* ==================================================
-   5. Page Components
-   このページ固有のパーツ
-================================================== */
+/* =========================
+   Form Actions
+========================= */
+
+.stats-container .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.stats-container .form-actions button {
+    width: 100%;
+}
 
 
-/* ==================================================
-   6. Page Specific Elements
-   固有のボタン・表示要素など
-   ※共通components.cssとの差別化が必要な場合のみ
-================================================== */
+/* =========================
+   Canvas
+========================= */
+
+.canvas-container {
+    width: 100%;
+    margin: 30px auto 0;
+
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+#canvas {
+    display: block;
+
+    width: 100%;
+    max-width: 800px;
+
+    height: auto;
+
+    margin: 0 auto;
+
+    border-radius: 10px;
+}
 
 
-/* ==================================================
-   7. Responsive
-   スマートフォン・タブレット対応
-================================================== */
+/* =========================
+   Smartphone
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    .stats-container {
+        padding: 20px 15px;
+    }
+
+    .stats-container h2 {
+        font-size: 24px;
+    }
+
+    .canvas-container {
+        margin-top: 20px;
+    }
+
+}
 
 
-/* ==================================================
-   8. Other
-   その他のページ固有設定
-================================================== */
+/* =========================
+   Small Smartphone
+========================= */
+
+@media screen and (max-width: 375px) {
+
+    .stats-container {
+        padding: 15px 10px;
+    }
+
+    .stats-container h2 {
+        font-size: 22px;
+    }
+
+}
