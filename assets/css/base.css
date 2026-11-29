@@ -1,0 +1,72 @@
+
+/* =========================
+   CSS Variables
+========================= */
+
+:root {
+    /* Colors */
+    --color-bg: #10141d;
+    --color-surface: #1b2230;
+    --color-surface-hover: #303747;
+
+    --color-primary: #e84141;
+    --color-primary-hover: #ff5555;
+
+    --color-secondary: #3988ff;
+
+    --color-text: #ffffff;
+    --color-text-muted: #9ba7ba;
+
+    --color-border: #394355;
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+
+    /* Radius */
+    --radius-sm: 5px;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+
+    /* Font */
+    --font-base: Arial, "Noto Sans JP", sans-serif;
+}
+
+/* =========================
+   Reset
+========================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-base);
+    color: var(--color-text);
+}
+
+/* =========================
+   Common Elements
+========================= */
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+a {
+    color: inherit;
+}
