@@ -1,73 +1,411 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 
-/* ==================================================
-   ページ専用 CSS
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
 
-   【共通CSSの参照先】
-   assets/css/base.css
-   assets/css/layout.css
-   assets/css/components.css
-   assets/css/utilities.css
-
-   【共通設定】
-   ・背景色       : base.css
-   ・文字色       : base.css
-   ・フォント     : base.css
-   ・基本レイアウト : layout.css
-   ・ボタン       : components.css
-   ・入力欄       : components.css
-   ・補助クラス   : utilities.css
-
-   【このファイルの役割】
-   このページ固有のデザイン・配置のみを定義する。
-
-   共通CSSで定義済みのスタイルは原則再定義しない。
-================================================== */
+body {
+    overflow: hidden;
+}
 
 
 /* ==================================================
-   1. Page Layout
-   ページ全体の配置・構成
+   2. Sidebar
+   左側メニュー
 ================================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 250px;
+    height: 100vh;
+
+    background: #151b25;
+    border-right: 1px solid #293444;
+
+    padding: 30px 18px;
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 100;
+}
 
 
 /* ==================================================
-   2. Header
-   ページ専用ヘッダー
+   3. Logo
+   ロゴ
 ================================================== */
+
+.logo {
+    color: white;
+
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    padding: 5px 10px 35px;
+}
+
+.logo span {
+    color: #278bff;
+}
 
 
 /* ==================================================
-   3. Main Content
-   メインコンテンツ
+   4. Menu Title
+   メニュータイトル
 ================================================== */
+
+.menu-title {
+    color: #718096;
+
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    margin: 0 10px 15px;
+}
 
 
 /* ==================================================
-   4. Section
-   各セクションのデザイン
+   5. Button Container
+   ボタン配置
 ================================================== */
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
 
 /* ==================================================
-   5. Page Components
-   このページ固有のパーツ
+   6. Menu Buttons
+   メニューボタン
 ================================================== */
+
+.sidebar button {
+    width: 100%;
+
+    padding: 15px 12px;
+
+    font-size: 14px;
+    text-align: left;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: #202a38;
+    color: #cbd5e1;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+/* Hover */
+
+.sidebar button:hover {
+    background: #293b52;
+    color: white;
+}
+
+
+/* Active */
+
+.sidebar button.active {
+    background: #164477;
+
+    border-color: #278bff;
+    color: white;
+
+    box-shadow: 0 0 12px rgba(39, 139, 255, 0.15);
+}
 
 
 /* ==================================================
-   6. Page Specific Elements
-   固有のボタン・表示要素など
-   ※共通components.cssとの差別化が必要な場合のみ
+   7. Sidebar Footer
+   サイドバーフッター
 ================================================== */
+
+.sidebar-footer {
+    margin-top: auto;
+
+    padding: 15px 10px 5px;
+
+    color: #536174;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+}
 
 
 /* ==================================================
-   7. Responsive
-   スマートフォン・タブレット対応
+   8. Main Content
+   右側コンテンツ
 ================================================== */
+
+.main-content {
+    margin-left: 250px;
+
+    width: calc(100% - 250px);
+    height: 100vh;
+
+    padding: 0;
+}
 
 
 /* ==================================================
-   8. Other
-   その他のページ固有設定
+   9. Iframe
+   コンテンツ表示領域
 ================================================== */
+
+.iframe-container {
+    width: 100%;
+    height: 100%;
+}
+
+.iframe-container iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+
+    background: white;
+}
+
+
+/* ==================================================
+   10. Responsive
+   レスポンシブ設定
+
+   Tablet      : 601px～1024px
+   Smartphone  : 600px以下
+   Small Phone : 375px以下
+================================================== */
+
+
+/* =========================
+   Tablet
+   601px～1024px
+========================= */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+
+    .sidebar {
+        width: 220px;
+        padding: 24px 14px;
+    }
+
+    .logo {
+        font-size: 26px;
+        padding-bottom: 28px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+    }
+
+}
+
+
+/* =========================
+   Smartphone
+   600px以下
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    /* -------------------------
+       Body
+    ------------------------- */
+
+    body {
+        display: flex;
+        flex-direction: column;
+
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+
+        min-width: 320px;
+
+        overflow: hidden;
+    }
+
+
+    /* -------------------------
+       Sidebar
+    ------------------------- */
+
+    .sidebar {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        width: 100%;
+        height: auto;
+
+        flex: 0 0 auto;
+
+        padding: 12px;
+
+        border-right: none;
+        border-bottom: 1px solid #293444;
+    }
+
+
+    /* -------------------------
+       Logo
+    ------------------------- */
+
+    .logo {
+        font-size: 22px;
+
+        padding: 0 5px 12px;
+    }
+
+
+    /* -------------------------
+       Menu Title
+    ------------------------- */
+
+    .menu-title {
+        margin: 0 5px 8px;
+    }
+
+
+    /* -------------------------
+       Button Container
+       横スクロール
+    ------------------------- */
+
+    .button-container {
+        display: flex;
+
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        gap: 6px;
+
+        padding-bottom: 5px;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .button-container::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .button-container::-webkit-scrollbar-thumb {
+        background: #394355;
+        border-radius: 10px;
+    }
+
+
+    /* -------------------------
+       Menu Buttons
+    ------------------------- */
+
+    .sidebar button {
+        flex: 0 0 auto;
+
+        width: auto;
+        min-width: 100px;
+        min-height: 44px;
+
+        padding: 11px 12px;
+
+        font-size: 12px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+
+    /* -------------------------
+       Sidebar Footer
+    ------------------------- */
+
+    .sidebar-footer {
+        display: none;
+    }
+
+
+    /* -------------------------
+       Main Content
+    ------------------------- */
+
+    .main-content {
+        margin-left: 0;
+
+        width: 100%;
+
+        height: auto;
+        flex: 1 1 auto;
+
+        min-height: 0;
+
+        overflow: hidden;
+    }
+
+
+    /* -------------------------
+       Iframe
+    ------------------------- */
+
+    .iframe-container {
+        width: 100%;
+        height: 100%;
+
+        min-height: 0;
+    }
+
+    .iframe-container iframe {
+        width: 100%;
+        height: 100%;
+    }
+
+}
+
+
+/* =========================
+   Small Smartphone
+   375px以下
+========================= */
+
+@media screen and (max-width: 375px) {
+
+    .sidebar {
+        padding: 10px;
+    }
+
+    .logo {
+        font-size: 20px;
+        padding-bottom: 10px;
+    }
+
+    .sidebar button {
+        min-width: 90px;
+        padding: 10px;
+        font-size: 11px;
+    }
+
+}
