@@ -1,0 +1,89 @@
+
+/* ==================================================
+   Utilities CSS
+   共通補助クラス
+================================================== */
+
+
+/* =========================
+   Display
+========================= */
+
+.pc-only {
+    display: block;
+}
+
+.sp-only {
+    display: none;
+}
+
+
+/* =========================
+   Text
+========================= */
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+
+/* =========================
+   Width
+========================= */
+
+.w-100 {
+    width: 100%;
+}
+
+
+/* =========================
+   Scroll
+========================= */
+
+.scroll-x {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* =========================
+   Smartphone
+   600px以下
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    .pc-only {
+        display: none !important;
+    }
+
+    .sp-only {
+        display: block;
+    }
+
+    .sp-full-width {
+        width: 100% !important;
+    }
+
+    .sp-center {
+        text-align: center;
+    }
+
+    .sp-hidden {
+        display: none !important;
+    }
+
+    .sp-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+}
