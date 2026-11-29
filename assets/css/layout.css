@@ -1,0 +1,46 @@
+
+/* =========================
+   Containers
+========================= */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--space-lg);
+}
+
+.flex {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.grid {
+    display: grid;
+    gap: var(--space-md);
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media screen and (max-width: 600px) {
+    .container {
+        padding: var(--space-md);
+    }
+
+    .flex {
+        flex-wrap: wrap;
+    }
+}
