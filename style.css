@@ -22,14 +22,7 @@
 
    共通CSSで定義済みのスタイルは原則再定義しない。
 ================================================== */
-<!-- 共通CSS -->
-<link rel="stylesheet" href="../assets/css/base.css">
-<link rel="stylesheet" href="../assets/css/layout.css">
-<link rel="stylesheet" href="../assets/css/components.css">
-<link rel="stylesheet" href="../assets/css/utilities.css">
 
-<!-- ページ専用CSS -->
-<link rel="stylesheet" href="style.css">
 
 /* ==================================================
    1. Page Layout
