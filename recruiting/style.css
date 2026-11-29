@@ -1,74 +1,174 @@
 
 /* ==================================================
-   ページ専用 CSS
+   Recruiting CSS
 
-   【共通CSSの参照先】
-   assets/css/base.css
-   assets/css/layout.css
-   assets/css/components.css
-   assets/css/utilities.css
+   【共通CSS】
+   base.css       : 背景・文字・カラー
+   layout.css     : 共通レイアウト
+   components.css : ボタン・フォーム・配置
+   utilities.css  : 補助クラス
 
-   【共通設定】
-   ・背景色       : base.css
-   ・文字色       : base.css
-   ・フォント     : base.css
-   ・基本レイアウト : layout.css
-   ・ボタン       : components.css
-   ・入力欄       : components.css
-   ・補助クラス   : utilities.css
-
-   【このファイルの役割】
-   このページ固有のデザイン・配置のみを定義する。
-
-   共通CSSで定義済みのスタイルは原則再定義しない。
+   【このファイル】
+   募集ジェネレーター専用レイアウト
 ================================================== */
 
 
-/* ==================================================
-   1. Page Layout
-   ページ全体の配置・構成
-================================================== */
+/* =========================
+   Main Container
+========================= */
+
+.recruiting-container {
+    width: 100%;
+    max-width: 650px;
+
+    margin: 0 auto;
+    padding: 30px 20px;
+
+    text-align: center;
+}
 
 
-/* ==================================================
-   2. Header
-   ページ専用ヘッダー
-================================================== */
+/* =========================
+   Title
+========================= */
+
+.recruiting-container h2 {
+    margin-bottom: 25px;
+    font-size: 26px;
+    line-height: 1.5;
+}
 
 
-/* ==================================================
-   3. Main Content
-   メインコンテンツ
-================================================== */
+/* =========================
+   Form Container
+========================= */
+
+.recruiting-container .form-container {
+    width: 100%;
+    max-width: 500px;
+
+    margin: 0 auto;
+}
 
 
-/* ==================================================
-   4. Section
-   各セクションのデザイン
-================================================== */
+/* =========================
+   Form Group
+========================= */
+
+.recruiting-container .form-group {
+    text-align: left;
+}
 
 
-/* ==================================================
-   5. Page Components
-   このページ固有のパーツ
-================================================== */
+/* =========================
+   File Input
+========================= */
+
+.recruiting-container input[type="file"] {
+    width: 100%;
+    padding: 10px;
+
+    font-size: 14px;
+}
 
 
-/* ==================================================
-   6. Page Specific Elements
-   固有のボタン・表示要素など
-   ※共通components.cssとの差別化が必要な場合のみ
-================================================== */
+/* =========================
+   Form Actions
+========================= */
+
+.recruiting-container .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 10px;
+}
+
+.recruiting-container .form-actions button {
+    width: 100%;
+    margin-top: 0;
+}
 
 
-/* ==================================================
-   7. Responsive
-   スマートフォン・タブレット対応
-================================================== */
+/* =========================
+   Preview
+========================= */
+
+.preview-container {
+    width: 100%;
+    margin: 30px auto 0;
+}
+
+#outputImage {
+    display: none;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 10px;
+}
 
 
-/* ==================================================
-   8. Other
-   その他のページ固有設定
-================================================== */
+/* =========================
+   Note
+========================= */
 
+.recruiting-container .note {
+    margin-top: 20px;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    text-align: left;
+}
+
+
+/* =========================
+   Disabled Button
+========================= */
+
+.recruiting-container button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   Smartphone
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    .recruiting-container {
+        padding: 20px 15px;
+    }
+
+    .recruiting-container h2 {
+        font-size: 22px;
+    }
+
+    .preview-container {
+        margin-top: 20px;
+    }
+
+    .recruiting-container .note {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================
+   Small Smartphone
+========================= */
+
+@media screen and (max-width: 375px) {
+
+    .recruiting-container {
+        padding: 15px 10px;
+    }
+
+    .recruiting-container h2 {
+        font-size: 20px;
+    }
+
+}
