@@ -1,136 +1,113 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- 共通CSS -->
-  <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/layout.css">
-  <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="../assets/css/utilities.css">
-  
-  <!-- ページ専用CSS -->
-  <link rel="stylesheet" href="style.css">
-    
-  <title>レジェンドランダム抽出</title>
+    <title>レジェンドランダム抽出</title>
 
- 
+    <!-- 共通CSS -->
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/utilities.css">
+
+    <!-- ページ専用CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <h1>レジェンド<br>ランダム抽出</h1>
+    <main class="legend-container">
 
-  <p>カンマ区切りで候補を入力してください</p>
+        <h1>レジェンド<br>ランダム抽出</h1>
 
-  <!-- 定型文ボタン -->
-  <button onclick="insertText('バンガロール, ヒューズ, マッドマギー, バリスティック, レヴナント, パスファインダー, レイス, オクタン, ホライゾン, アッシュ, オルター, アクセル, ブラッドハウンド, クリプト, ヴァルキリー, シア, ヴァンテージ, コースティック, ワットソン, ランパート, カタリスト, ジブラルタル, ライフライン, ミラージュ, ローバ, ニューキャッスル, コンジット')">
-  全てのレジェンド
-  </button>
+        <p>カンマ区切りで候補を入力してください</p>
 
-  <button onclick="insertText('')">クリア</button>
+        <!-- 定型文ボタン -->
+        <div class="preset-buttons">
 
-  <br></br>
-  <textarea id="input" placeholder="ろーば,まぎー,じぶ,おくたん,etc..."></textarea>
+            <button onclick="insertText('バンガロール, ヒューズ, マッドマギー, バリスティック, レヴナント, パスファインダー, レイス, オクタン, ホライゾン, アッシュ, オルター, アクセル, ブラッドハウンド, クリプト, ヴァルキリー, シア, ヴァンテージ, コースティック, ワットソン, ランパート, カタリスト, ジブラルタル, ライフライン, ミラージュ, ローバ, ニューキャッスル, コンジット')">
+                全てのレジェンド
+            </button>
 
-  <div class="count-area">
-    <label for="count">出力する数：</label>
-    <select id="count">
-      <option value="1">1</option>
-      <option value="2">2</option>
-      <option value="3">3</option>
-    </select>
-  </div>
+            <button onclick="insertText('')">
+                クリア
+            </button>
 
-  <button onclick="randomPick()">ランダム抽出</button>
+        </div>
 
-  <div id="results"></div>
+        <textarea id="input" placeholder="ろーば,まぎー,じぶ,おくたん,etc..."></textarea>
 
+        <div class="count-area">
+            <label for="count">出力する数：</label>
 
-  <script>
-    function insertText(text) {
-    const box = document.getElementById("input");
-    box.value = text;
-    }
-    
-    function randomPick() {
+            <select id="count">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+            </select>
+        </div>
 
-      const input =
-        document.getElementById("input").value;
+        <button onclick="randomPick()">
+            ランダム抽出
+        </button>
 
-      const count =
-        Number(document.getElementById("count").value);
+        <div id="results"></div>
 
-      const results =
-        document.getElementById("results");
+    </main>
 
+    <script>
+        function insertText(text) {
+            const box = document.getElementById("input");
+            box.value = text;
+        }
 
-      // カンマで分割
-      const words = input
-        .split(",")
-        .map(word => word.trim())
-        .filter(word => word !== "");
+        function randomPick() {
 
+            const input = document.getElementById("input").value;
+            const count = Number(document.getElementById("count").value);
+            const results = document.getElementById("results");
 
-      // 入力チェック
-      if (words.length === 0) {
+            const words = input
+                .split(",")
+                .map(word => word.trim())
+                .filter(word => word !== "");
 
-        results.innerHTML =
-          '<div class="result">候補を入力してください</div>';
+            if (words.length === 0) {
+                results.innerHTML =
+                    '<div class="result">候補を入力してください</div>';
+                return;
+            }
 
-        return;
-      }
+            if (words.length < count) {
+                results.innerHTML =
+                    `<div class="result">候補が${count}個以上必要です</div>`;
+                return;
+            }
 
+            const shuffled = [...words];
 
-      // 候補数が出力数より少ない場合
-      if (words.length < count) {
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
 
-        results.innerHTML =
-          `<div class="result">
-            候補が${count}個以上必要です
-          </div>`;
+                [shuffled[i], shuffled[j]] =
+                    [shuffled[j], shuffled[i]];
+            }
 
-        return;
-      }
+            results.innerHTML = "";
 
+            for (let i = 0; i < count; i++) {
+                const div = document.createElement("div");
 
-      /*
-       * 配列をシャッフル
-       *
-       * Fisher-Yatesアルゴリズム
-       */
-      const shuffled = [...words];
+                div.className = "result";
+                div.textContent = shuffled[i];
 
-      for (let i = shuffled.length - 1; i > 0; i--) {
-
-        const j =
-          Math.floor(Math.random() * (i + 1));
-
-        [shuffled[i], shuffled[j]] =
-          [shuffled[j], shuffled[i]];
-      }
-
-
-      // 結果を表示
-      results.innerHTML = "";
-
-      for (let i = 0; i < count; i++) {
-
-        const div =
-          document.createElement("div");
-
-        div.className = "result";
-
-        div.textContent =
-          shuffled[i];
-
-        results.appendChild(div);
-      }
-
-    }
-
-  </script>
+                results.appendChild(div);
+            }
+        }
+    </script>
 
 </body>
 </html>
