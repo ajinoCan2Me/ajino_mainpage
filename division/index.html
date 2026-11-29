@@ -1,150 +1,217 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- 共通CSS -->
-  <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/layout.css">
-  <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="../assets/css/utilities.css">
-  
-  <!-- ページ専用CSS -->
-  <link rel="stylesheet" href="style.css">
- 
     <title>チーム分けツール</title>
 
+    <!-- 共通CSS -->
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/utilities.css">
 
+    <!-- ページ専用CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<h1>チーム分けツール</h1>
+<main class="division-container">
 
-<p>名前とレベルを入力してください（例：山田,3）</p>
-<p>レベル：初心者=1　中級者=2　上級者=3</p>
+    <h1>チーム分けツール</h1>
 
+    <p>名前とレベルを入力してください（例：山田,3）</p>
 
+    <p class="level-guide">
+        レベル：初心者=1　中級者=2　上級者=3
+    </p>
 
-<label>1チームの人数：</label>
-<select id="teamSize">
-    <option value="1">1人</option>
-    <option value="2">2人</option>
-    <option value="3" selected>3人</option>
-</select>
+    <div class="form-container">
 
-<br>
+        <!-- チーム人数 -->
+        <div class="form-group">
+            <label for="teamSize">1チームの人数</label>
 
-<textarea id="input" placeholder="名前,レベル（1行1人）"></textarea>
+            <select id="teamSize">
+                <option value="1">1人</option>
+                <option value="2">2人</option>
+                <option value="3" selected>3人</option>
+            </select>
+        </div>
 
-<br>
+        <!-- プレイヤー入力 -->
+        <div class="form-group">
+            <label for="input">参加者一覧</label>
 
-<button onclick="generateTeams()">チーム分けを実行</button>
+            <textarea
+                id="input"
+                placeholder="名前,レベル（1行1人）&#10;例：&#10;山田,3&#10;佐藤,2&#10;田中,1"
+                rows="8"
+            ></textarea>
+        </div>
 
-<h2>結果</h2>
+        <!-- 実行ボタン -->
+        <div class="form-actions">
+            <button type="button" onclick="generateTeams()">
+                チーム分けを実行
+            </button>
+        </div>
 
-<textarea id="output" readonly></textarea>
+        <!-- 結果 -->
+        <div class="form-group result-group">
+            <label for="output">結果</label>
+
+            <textarea
+                id="output"
+                readonly
+                placeholder="ここにチーム分けの結果が表示されます"
+                rows="12"
+            ></textarea>
+        </div>
+
+    </div>
+
+</main>
+
 
 <script>
-function insertText(text) {
-    const box = document.getElementById("message");
-    box.value += text;
-}
 
-function generateTeams(){
+/* ==================================================
+   Team Division
+================================================== */
 
-    const input=document.getElementById("input").value.trim();
+function generateTeams() {
 
-    if(input===""){
+    const input =
+        document.getElementById("input").value.trim();
+
+    const output =
+        document.getElementById("output");
+
+    if (input === "") {
         alert("入力してください。");
         return;
     }
 
-    // 入力データ
-    const players=input.split("\n").map(line=>{
-        const [name,level]=line.split(",").map(v=>v.trim());
 
-        return{
-            name:name,
-            level:Number(level)
+    // 入力データ
+
+    const players = input.split("\n").map(line => {
+
+        const [name, level] =
+            line.split(",").map(v => v.trim());
+
+        return {
+            name: name,
+            level: Number(level)
         };
+
     });
+
 
     // 入力チェック
-    if(players.some(p=>!p.name || isNaN(p.level) || p.level<1 || p.level>3)){
+
+    if (players.some(p =>
+        !p.name ||
+        !Number.isInteger(p.level) ||
+        p.level < 1 ||
+        p.level > 3
+    )) {
+
         alert("名前,レベル（1～3）の形式で入力してください。");
+
         return;
+
     }
 
-    const teamSize=parseInt(document.getElementById("teamSize").value);
+
+    const teamSize =
+        parseInt(document.getElementById("teamSize").value);
+
 
     // チーム数を計算
-    let teamCount=Math.floor(players.length/teamSize);
 
-    if(teamCount===0){
-        teamCount=1;
-    }
+    let teamCount =
+        Math.ceil(players.length / teamSize);
 
-    // 余りがある場合は最後のチームを追加
-    if(players.length%teamSize!==0){
-        teamCount++;
-    }
 
     // レベル順（高→低）
-    players.sort((a,b)=>b.level-a.level);
 
-    const teams=Array.from({length:teamCount},()=>[]);
-    const teamLevels=new Array(teamCount).fill(0);
+    players.sort((a, b) => b.level - a.level);
 
-    for(const player of players){
 
-        // 入れられるチーム
-        const candidates=[];
+    const teams =
+        Array.from({ length: teamCount }, () => []);
 
-        for(let i=0;i<teamCount;i++){
+    const teamLevels =
+        new Array(teamCount).fill(0);
 
-            // 最後のチームは余り用
-            if(i===teamCount-1){
-                candidates.push(i);
-            }
-            else if(teams[i].length<teamSize){
+
+    // チーム振り分け
+
+    for (const player of players) {
+
+        const candidates = [];
+
+        for (let i = 0; i < teamCount; i++) {
+
+            if (teams[i].length < teamSize) {
                 candidates.push(i);
             }
 
         }
+
 
         // 合計レベルが最小のチーム
-        let minIndex=candidates[0];
 
-        for(const i of candidates){
-            if(teamLevels[i]<teamLevels[minIndex]){
-                minIndex=i;
+        let minIndex = candidates[0];
+
+        for (const i of candidates) {
+
+            if (teamLevels[i] < teamLevels[minIndex]) {
+                minIndex = i;
             }
+
         }
 
+
         teams[minIndex].push(player);
-        teamLevels[minIndex]+=player.level;
+
+        teamLevels[minIndex] += player.level;
+
     }
 
-    // 出力
-    let result="";
 
-    teams.forEach((team,index)=>{
+    // 結果出力
 
-        const totalLevel=team.reduce((sum,p)=>sum+p.level,0);
+    let result = "";
 
-        result+=`チーム${index+1}（${team.length}人・合計レベル:${totalLevel}）\n`;
+    teams.forEach((team, index) => {
 
-        team.forEach(player=>{
-            result+=`${player.name},${player.level}\n`;
+        const totalLevel =
+            team.reduce((sum, p) => sum + p.level, 0);
+
+        result +=
+            `チーム${index + 1}（${team.length}人・合計レベル:${totalLevel}）\n`;
+
+        team.forEach(player => {
+
+            result += `${player.name},${player.level}\n`;
+
         });
 
-        result+="\n";
+        result += "\n";
+
     });
 
-    document.getElementById("output").value=result;
+
+    output.value = result;
+
 }
+
 </script>
 
 </body>
