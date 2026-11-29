@@ -1,30 +1,76 @@
 
-/* =========================
-   Buttons
-========================= */
+/* ==================================================
+   Components CSS
 
+   【管理内容】
+   ・共通ボタン
+   ・入力欄
+   ・セレクトボックス
+   ・テキストエリア
+   ・カード
+
+   【カラー管理】
+   背景色・文字色 : base.css
+   共通カラー     : base.css
+================================================== */
+
+
+/* ==================================================
+   1. Buttons
+   共通ボタン設定
+================================================== */
+
+button,
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    padding: 12px 20px;
+    margin-top: 20px;
+    padding: 10px 30px;
 
-    border: none;
-    border-radius: var(--radius-md);
+    font-size: 18px;
+    font-family: inherit;
 
-    background: var(--color-primary);
-    color: var(--color-text);
-
-    font-size: 16px;
     cursor: pointer;
 
-    transition: background 0.2s;
+    border: none;
+    border-radius: 8px;
+
+    color: #ffffff;
+    background: #dc3545;
+
+    transition: background 0.2s ease;
 }
 
+
+/* Hover */
+
+button:hover,
 .btn:hover {
-    background: var(--color-primary-hover);
+    background: #b02a37;
 }
+
+
+/* Active */
+
+button:active,
+.btn:active {
+    background: #842029;
+}
+
+
+/* Disabled */
+
+button:disabled,
+.btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+
+/* Secondary Button */
 
 .btn-secondary {
     background: var(--color-secondary);
@@ -34,9 +80,11 @@
     opacity: 0.85;
 }
 
-/* =========================
-   Form Elements
-========================= */
+
+/* ==================================================
+   2. Form Elements
+   入力欄・セレクトボックス
+================================================== */
 
 input,
 select,
@@ -53,10 +101,16 @@ textarea {
     font-family: inherit;
 }
 
+
+/* Textarea */
+
 textarea {
     width: 100%;
     resize: vertical;
 }
+
+
+/* Focus */
 
 input:focus,
 select:focus,
@@ -65,9 +119,11 @@ textarea:focus {
     outline-offset: 2px;
 }
 
-/* =========================
-   Cards
-========================= */
+
+/* ==================================================
+   3. Cards
+   共通カード
+================================================== */
 
 .card {
     padding: var(--space-lg);
@@ -75,4 +131,28 @@ textarea:focus {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
+}
+
+
+/* ==================================================
+   4. Responsive
+   スマートフォン対応
+================================================== */
+
+@media screen and (max-width: 600px) {
+
+    button,
+    .btn {
+        min-height: 44px;
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+        font-size: 16px;
+    }
+
 }
